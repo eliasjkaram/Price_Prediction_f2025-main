@@ -1,0 +1,102 @@
+.label-pos{
+    position: relative;
+}
+
+.label-pos-static{
+    position: absolute;
+    top: -13px;
+    left: 7px;
+    background: white;
+    padding: 2px;
+}
+
+.btn-card-sign {
+    width: 100%;
+    min-width: 70px;
+    color: #fff;
+    background-color: #05cbbf;
+    border-color: #05cbbf;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.btn-card-sign:hover {
+    background-color: #04beb3;
+    border-color: #04beb3;
+    color: #fff;
+}
+
+.sign-card-content {
+    background-color: #e1f8f7;
+    height: 100%;
+}
+
+.btn-sign {
+    margin-right: 70px;
+    background-color: white;
+    color: #05cbbf;
+    border-style: solid;
+    border-radius: 11px;
+    font-size: 21px;
+    padding: 6px;
+    border-width: 1px;
+}
+
+a .btn-sign :hover {
+    background-color: #c3fffb !important
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.sign {
+    width: 100%;
+    height: auto;
+}
+
+.sign-header {
+    height: 80px !important;
+    -webkit-box-orient: horizontal !important;
+    -webkit-box-direction: normal !important;
+    flex-direction: row !important;
+    background-color: white;
+    align-items: center;
+}
+
+.header-logo {
+    margin-right: auto;
+    justify-self: flex-start;
+    margin-top: 14px !important;
+    margin-bottom: 14px !important;
+    margin-left: 46px;
+  }
+
+  .input-group-addon{
+    position: absolute;
+    top: 10px;
+    right: 0;
+  }
+  
+  .input-group-addon i {
+    margin-left: -30px;
+    cursor: pointer;
+    z-index: 200;
+    position: absolute;
+    font-size: large;
+    color: #6c757d;
+  }
+
+  .email-password input {
+    height: 45px;
+  }
+
+  .email-input input {
+    height: 45px;
+  }

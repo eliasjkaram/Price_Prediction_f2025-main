@@ -1,0 +1,200 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cdbootstrap/css/cdb.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cdbootstrap/css/bootstrap.min.css">
+    <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
+    
+    <link rel="stylesheet" type="text/css" href="{% static 'prediction/css/simulation.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'prediction/css/spread.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'prediction/css/sidebar.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'prediction/css/stocktrade.css' %}">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<body class="bg-light">
+  <div class="page-wrapper chiller-theme toggled">
+    <div id="loading-overlay">
+        <div class="loading-spinner">
+            <div class="bounce1"></div>
+            <div class="bounce2"></div>
+            <div class="bounce3"></div>
+        </div>
+        <div>
+            <p></p>
+        </div>
+    </div>
+    <a id="show-sidebar" class="btn btn-sm btn-dark" href="#">
+      <i class="fas fa-bars"></i>
+    </a>
+    <nav id="sidebar" class="sidebar-wrapper">
+      <div class="sidebar-content">
+        <div class="sidebar-brand">
+          <a href="/" class="btn">
+            <img src="../static/prediction/assets/logo.png" alt="logo" style="opacity: 60%;" width="15px" height="20px">
+          </a>
+          <a href="#">Price Prediction</a>
+          <div id="close-sidebar">
+            <i class="fas fa-times"></i>
+          </div>
+        </div>
+        <!-- sidebar-search  -->
+        <div class="sidebar-menu">
+          <ul>
+            <li class="header-menu">
+              <span>General</span>
+            </li>
+            <li>
+              <a href="/" id="db_initer">
+                <i class="fa fa-home" style="font-size: 15px;"></i>
+                <span>Home</span>
+              </a>
+            </li>
+            <li class="sidebar-dropdown">
+              <a href="#">
+                <i class="fa fa-tachometer-alt"></i>
+                <span>Simulation</span>
+              </a>
+              <div class="sidebar-submenu">
+                <ul>
+                  <li>
+                    <a href="/predict">Predict</a>
+                  </li>
+                  <li>
+                    <a href="/spread_init">Spread</a>
+                  </li>
+                  <li>
+                    <a href="/simulation">FSM</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="sidebar-dropdown">
+              <a href="#">
+                <img src="../static/prediction/assets/stocks.png" alt="stock_logo" class="ml-1 mb-1" width="20px" height="18px" style="color: #83A0FC;">
+                <span class="ml-3">Trade</span>
+              </a>
+              <div class="sidebar-submenu">
+                <ul>
+                  <li>
+                    <a href="/trading/stocks">Stock Trading</a>
+                  </li>
+                  <li>
+                    <a href="#">Option Trading</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <!-- sidebar-menu  -->
+      </div>
+      <!-- sidebar-content  -->
+      <!-- <div class="sidebar-footer">
+        <a href="#">
+          <i class="fa fa-bell"></i>
+          <span class="badge badge-pill badge-warning notification">3</span>
+        </a>
+        <a href="#">
+          <i class="fa fa-envelope"></i>
+          <span class="badge badge-pill badge-success notification">7</span>
+        </a>
+        <a href="#">
+          <i class="fa fa-cog"></i>
+          <span class="badge-sonar"></span>
+        </a>
+        <a href="#">
+          <i class="fa fa-power-off"></i>
+        </a>
+      </div> -->
+    </nav>
+    <main class="page-content">
+      <!-- <div class="container"> -->
+        {% block content %}
+        {% endblock content %}
+      <!-- </div> -->
+    </main>
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document" style="max-width: 500px;">
+          <div class="modal-content">
+            <div class="modal-header border-bottom border-1" style="border-color: #e1e1e1;">
+              <h5 class="modal-title d-flex align-items-center" id="logoutModalLabel">
+                <i class="menu-icon fas fa-right-from-bracket text-light-blue" style="font-size: 20px; margin-right: 10px;"></i> <span class="modal_logout_title">   Logout</span> 
+              </h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span id="modal_logout_close" aria-hidden="true" style="font-size: 40px;">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="row justify-content-center align-items-center" style="margin-bottom: 15px; height: 15px;">
+                <i class="menu-icon fas fa-right-from-bracket text-light-blue" style="font-size: 50px; color: red; text-align: center;"></i>
+              </div>
+              <div style="font-size: 20px; text-align: center;">Are you sure you want to exit the system?</div>
+            </div>
+            <div class="modal-footer border-top border-1" style="border-color: #e1e1e1; padding-bottom: 10px;">
+              <button type="button" id ="modal_logout_cancel" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
+              <a href="{% url 'social_auths:signin' %}" class="btn btn-outline-danger">Logout</a>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+</body>
+
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<!-- <script src="assets/js/libs/moment.min.js"></script>
+<script src="assets/js/libs/bootstrap-datetimepicker.min.js"></script> -->
+<script>
+  jQuery(function ($) {
+      $(".sidebar-dropdown > a").click(function() {
+      $(".sidebar-submenu").slideUp(200);
+      if (
+      $(this)
+      .parent()
+      .hasClass("active")
+      ) {
+      $(".sidebar-dropdown").removeClass("active");
+      $(this)
+      .parent()
+      .removeClass("active");
+      } else {
+      $(".sidebar-dropdown").removeClass("active");
+      $(this)
+      .next(".sidebar-submenu")
+      .slideDown(200);
+      $(this)
+      .parent()
+      .addClass("active");
+      }
+      });
+
+      $("#close-sidebar").click(function() {
+      $(".page-wrapper").removeClass("toggled");
+      });
+      $("#show-sidebar").click(function() {
+      $(".page-wrapper").addClass("toggled");
+      });
+});
+</script>
+<script>
+$('#singout-confirm').on('click', function() {
+  console.log("aa");
+  $('#logoutModal').modal('show');
+})
+</script>
+
+
+
+</html>

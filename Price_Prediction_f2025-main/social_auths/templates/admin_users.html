@@ -1,0 +1,102 @@
+{% extends 'layouts/admin_layout.html' %}
+
+{% block users %}
+    <div>
+        <div class="p-3"></div>
+        <div class="p-5">
+            <div class="p-1 text-secondary">Select User to change</div>
+            <div class="p-1 my-5">
+                Username:
+                <input type="text" value="{{ user.username }}" id="username">
+            </div>
+            <div class="p-1 my-5">
+                <div class="bg-secondary">Allow User To Access</div>
+                {% if user.is_allowed %}
+                    <input type="checkbox" checked class="mx-1" id="is-allowed">Is Allowed
+                {% else %}
+                    <input type="checkbox" class="mx-1" id="is-allowed">Is Allowed
+                {% endif %}
+            </div>
+            <div class="p-1 my-5">
+                <div class="bg-secondary">Personal Info</div>
+                <div class="my-4">
+                    <div>First Name</div>
+                    <input type="text" class="mx-1" id="first-name">
+                </div>
+                <div class="my-4">
+                    <div>Last  Name</div>
+                    <input type="text" class="mx-1" id="last-name">
+                </div>
+                <div class="my-4">
+                    <div>Email Address</div>
+                    <input type="text" class="mx-1" value="{{ user.email }}" id="email-address">
+                </div>
+            </div>
+            <div class="p-1 my-5">
+                <div class="bg-secondary">Permissions</div>
+                <div class="my-3">
+                    {% if user.is_active %}
+                        <input type="checkbox" class="mx-1" checked id="is-active">Active
+                    {% else %}
+                        <input type="checkbox" class="mx-1" id="is-active">Active
+                    {% endif %}
+                </div>
+                <div class="my-3">
+                    {% if user.is_staff %}
+                        <input type="checkbox" class="mx-1" checked id="is-staff">Staff Status
+                    {% else %}
+                        <input type="checkbox" class="mx-1" id="is-staff">Staff Status
+                    {% endif %}
+                </div>
+                <div class="my-3">
+                    {% if user.is_superuser %}
+                        <input type="checkbox" class="mx-1" checked id="is-superuser">Superuser Status
+                    {% else %}
+                        <input type="checkbox" class="mx-1" id="is-superuser">Superuser Status
+                    {% endif %}
+                </div>
+            </div>
+            <div class="p-1 my-5"></div>
+            <button class="btn btn-secondary" id="userinfo-save">Save</button>
+        </div>
+    </div>
+    <script>
+        $('#userinfo-save').on('click', function() {
+            var formData = new FormData();
+            const selectusername    = document.querySelector('#username').value;
+            const selectallowed     = document.querySelector('#is-allowed').checked;
+            const selectfirstname   = document.querySelector('#first-name').value;
+            const selectlastname    = document.querySelector('#last-name').value;
+            const selectemail       = document.querySelector('#email-address').value;
+            const selectactive      = document.querySelector('#is-active').checked;
+            const selectstaff       = document.querySelector('#is-staff').checked;
+            const selectsuperuser   = document.querySelector('#is-superuser').checked;
+            console.log("info-->", selectallowed, selectactive, selectstaff, selectsuperuser)
+
+            formData.append('username', selectusername);
+            formData.append('allowed', selectallowed);
+            formData.append('firstname', selectfirstname);
+            formData.append('lastname', selectlastname);
+            formData.append('email', selectemail);
+            formData.append('active', selectactive);
+            formData.append('staff', selectstaff);
+            formData.append('superuser', selectsuperuser);
+            
+            $.ajax({
+                url: 'save',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                contentType: false,
+                success: function(response){
+                    if (response.saved) {
+                        window.location.href = "{% url 'social_auths:user_control' %}"
+                    }
+                }
+            });
+        })
+    </script>
+{% endblock %}

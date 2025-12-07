@@ -1,0 +1,12 @@
+venv/*
+prediction/DataProcessor/DB/*
+prediction/__pycache__/*
+prediction/migrations/__pycache__/*
+Price_Prediction/__pycache__/*
+prediction/Funcs/__pycache__/*
+feature_engineered_past_db/*
+__pycache__
+cronjob.log
+tests.py
+/static
+models

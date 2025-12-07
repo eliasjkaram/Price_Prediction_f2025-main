@@ -1,0 +1,62 @@
+{% extends 'layout/layout.html' %}
+{% load static %}
+{% block content %}
+<div>
+    <div class="toolbar-space"></div>
+    <div class="toolbar">
+        <div class="container d-flex">
+            <div class="col-sm-3 d-flex justify-content-center">
+                <button id="predict" type="button" class="btn btn-outline-dark waves-effect"
+                    style="min-width: 150px;">Predict</button>
+            </div>
+            <div class="col-sm-3 d-flex justify-content-center">
+                <form style="width: 92%">
+                    <div class="input-group flex-nowrap">
+                        <input type="number" class="form-control" id="upload" name="upload" step="1"
+                            placeholder="" aria-label="Username" aria-describedby="addon-wrapping">
+                    </div>
+                </form>
+            </div>
+            <div class="col-sm-3 d-flex justify-content-center">
+                <a href="" id="downloader" class="btn"
+                    style="min-width: 150px;">Download CSV</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="screen">
+    {% csrf_token %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-6" style="padding: 1rem;">
+                <div style="background-color: white; padding: 1rem;">
+                    <p style="font-family:sans-serif"><b>Predict Result</b></p>
+                    <div id="predictres" class="predictres">
+                    </div>
+                </div>
+            </div>
+            <div class="col-6" style="padding: 1rem;">
+                <div class="col-12" style="padding: 0;">
+                    <div style="background-color: white; padding: 1rem;">
+                        <p><b>Top</b></p>
+                        <div id="top"
+                            style="background-color: white; height: 23vw; border-radius: 0.3vw; border: 1px solid lightgrey; overflow-y:auto;">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12" style="height: 0vw; padding: 0;"></div>
+                <div class="col-12" style="padding: 0;">
+                    <div style="background-color: white; padding: 1rem;">
+                        <p><b>Bottom</b></p>
+                        <div id="bottom"
+                            style="background-color: white; height: 23vw; border-radius: 0.3vw; border: 1px solid lightgrey; overflow-y:auto;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="{% static 'prediction/js/predict.js' %}"></script>
+{% endblock content %}

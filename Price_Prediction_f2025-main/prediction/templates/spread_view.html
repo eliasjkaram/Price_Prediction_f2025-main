@@ -1,0 +1,37 @@
+{% extends 'layout/layout.html' %}
+{% load static %}
+
+{% block content %}
+    <div>
+        <div class="toolbar-space"></div>
+        <div class="toolbar">
+            <div class="container d-flex justify-content-between">
+                <div class="d-flex">
+                    <div class="w-100 mx-4" style="width: 13%;">
+                        <select id="select_list" name="cars">
+                            {% for title in titles %}
+                                <option value="{{ title }}">{{ title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="w-100 mx-4" style="width: 17%;">
+                        <select class="spread_type" name="spread_type" id="spread_type">
+                            <option name="vertical">Vertical</option>
+                            <option name="Butterfly">Butterfly</option>
+                            <!-- <option name="Double Diagonal">Double Diagonal</option>
+                            <option name="Diagonal">Diagonal</option> -->
+                        </select>
+                    </div>
+                </div>
+                <div style="width: 18%;">
+                    <button id="spread_view" type="button" style="height: 1.8vw; width: 95%; border-radius: 0.3vw;">View</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="prediction_table" style="margin-left: 1vw; margin-top: 100px; margin-right: 1vw;">
+        <!-- TABLE CONTENT HERE -->
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="{% static 'prediction/js/spread.js' %}"></script>
+{% endblock content %}

@@ -1,0 +1,35 @@
+{% extends 'layout/layout.html' %}
+{% load static %}
+
+{% block content %}
+    <div>
+        <div class="toolbar-space"></div>
+        <div class="toolbar">
+            <div class="container d-flex justify-content-between">
+                <div style="width: 13%;">
+                    <select id="simul-dates" name="cars">
+                        {% for title in titles %}
+                            <option value="{{ title }}">{{ title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div style="width: 10%;">
+                    <!-- <select class="spread_type" name="spread_type" id="spread_type">
+                        <option name="vertical">Vertical</option>
+                        <option name="Butterfly">Butterfly</option>
+                        <option name="Double Diagonal">Double Diagonal</option>
+                        <option name="Diagonal">Diagonal</option>
+                    </select> -->
+                </div>
+                <div style="width: 18%;">
+                    <button id="simulate-view" type="button" style="height: 1.8vw; width: 95%; border-radius: 0.3vw;">Simulate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="simulation_table" style="margin-left: 3vw; margin-top: 100px;">
+        <!-- TABLE CONTENT HERE -->
+    </div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="{% static 'prediction/js/simulation.js' %}"></script>
+{% endblock content %}
